@@ -174,70 +174,68 @@
     </footer>
 
     <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('profileForm');
-    const progress = document.getElementById('progress');
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('profileForm');
+            const progress = document.getElementById('progress');
 
-    // 테이블 셀(td)들을 미리 변수에 저장
-    const profilePicCell = document.querySelector('#media tbody tr:nth-child(1) td');
-    const nameCell = document.querySelector('#media tbody tr:nth-child(2) td');
-    const emailCell = document.querySelector('#media tbody tr:nth-child(3) td');
-    const ageCell = document.querySelector('#media tbody tr:nth-child(4) td');
-    const genderCell = document.querySelector('#media tbody tr:nth-child(5) td');
-    const bioCell = document.querySelector('#media tbody tr:nth-child(6) td');
-    const hobbiesCell = document.querySelector('#media tbody tr:nth-child(7) td');
+            // 테이블 셀(td)들을 미리 변수에 저장
+            const profilePicCell = document.querySelector('#media tbody tr:nth-child(1) td');
+            const nameCell = document.querySelector('#media tbody tr:nth-child(2) td');
+            const emailCell = document.querySelector('#media tbody tr:nth-child(3) td');
+            const ageCell = document.querySelector('#media tbody tr:nth-child(4) td');
+            const genderCell = document.querySelector('#media tbody tr:nth-child(5) td');
+            const bioCell = document.querySelector('#media tbody tr:nth-child(6) td');
+            const hobbiesCell = document.querySelector('#media tbody tr:nth-child(7) td');
 
-    // 회원가입 버튼 클릭 시 실행할 함수
-    form.querySelector('button[type="button"]').addEventListener('click', () => {
-      // 진행 상태 0%부터 시작해서 100%까지 (간단한 모사)
-      progress.value = 0;
+            // 회원가입 버튼 클릭 시 실행할 함수
+            form.querySelector('button[type="button"]').addEventListener('click', () => {
+                // 진행 상태 0%부터 시작해서 100%까지
+                progress.value = 0;
 
-      // 입력값 가져오기
-      const username = form.username.value.trim();
-      const email = form.email.value.trim();
-      const age = form.age.value.trim();
-      const gender = form.gender.value;
-      const bio = form.bio.value.trim();
-      const hobbiesSelect = form.querySelector('#hobbies');
-      const selectedHobbies = Array.from(hobbiesSelect.selectedOptions).map(opt => opt.value);
-      const profilePicInput = form.profilePic;
+                // 입력값 가져오기
+                const username = form.username.value.trim();
+                const email = form.email.value.trim();
+                const age = form.age.value.trim();
+                const gender = form.gender.value;
+                const bio = form.bio.value.trim();
+                const hobbiesSelect = form.querySelector('#hobbies');
+                const selectedHobbies = Array.from(hobbiesSelect.selectedOptions).map(opt => opt.value);
+                const profilePicInput = form.profilePic;
 
-      // 필수 항목 간단 체크
-      if (!username || !email || !gender || form.password.value.length < 8) {
-        alert('필수 항목을 올바르게 입력해 주세요.');
-        return;
-      }
+                // 필수 항목 간단 체크
+                if (!username || !email || !gender || form.password.value.length < 8) {
+                    alert('필수 항목을 올바르게 입력해 주세요.');
+                    return;
+                }
 
-      // 프로필 사진 처리: 미리보기용으로 FileReader를 사용해 이미지 태그 생성
-      if (profilePicInput.files && profilePicInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          profilePicCell.innerHTML = `<img src="${e.target.result}" alt="프로필 사진" style="max-width:100px; max-height:100px; border-radius:50%;">`;
-        }
-        reader.readAsDataURL(profilePicInput.files[0]);
-      } else {
-        profilePicCell.innerHTML = '사진 없음';
-      }
+                // 프로필 사진 처리: 미리보기용으로 FileReader를 사용해 이미지 태그 생성
+                if (profilePicInput.files && profilePicInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                    profilePicCell.innerHTML = `<img src="${e.target.result}" alt="프로필 사진" style="max-width:100px; max-height:100px; border-radius:50%;">`;
+                    }
+                    reader.readAsDataURL(profilePicInput.files[0]);
+                } else {
+                    profilePicCell.innerHTML = '사진 없음';
+                }
 
-      // 각 셀에 값 채우기
-      nameCell.textContent = username;
-      emailCell.textContent = email;
-      ageCell.textContent = age || '입력 안함';
-      genderCell.textContent = gender;
-      bioCell.textContent = bio || '입력 안함';
-      hobbiesCell.textContent = selectedHobbies.length > 0 ? selectedHobbies.join(', ') : '선택 안함';
+                // 각 셀에 값 채우기
+                nameCell.textContent = username;
+                emailCell.textContent = email;
+                ageCell.textContent = age || '입력 안함';
+                genderCell.textContent = gender;
+                bioCell.textContent = bio || '입력 안함';
+                hobbiesCell.textContent = selectedHobbies.length > 0 ? selectedHobbies.join(', ') : '선택 안함';
 
-      // 진행 상황을 애니메이션처럼 100%까지 올리기 (간단 예제)
-      let val = 0;
-      const interval = setInterval(() => {
-        val += 10;
-        progress.value = val;
-        if (val >= 100) clearInterval(interval);
-      }, 50);
-    });
-  });
-</script>
-
-
+                // 진행 상황을 애니메이션처럼 100%까지 올리기 (간단 예제)
+                let val = 0;
+                const interval = setInterval(() => {
+                    val += 10;
+                    progress.value = val;
+                    if (val >= 100) clearInterval(interval);
+                }, 50);
+                });
+            });
+    </script>
 </body>
 </html>
