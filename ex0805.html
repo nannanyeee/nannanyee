@@ -2,10 +2,9 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="./html.png">
-    <title>사용자 등록 양식</title>
+    <link rel="stylesheet" href="./styles.css">
+    <title>개인 프로필 관리 페이지</title>
     <style>
         html {
             scroll-behavior: smooth; 
@@ -30,72 +29,214 @@
     </style>
 </head>
 <body>
-    <h1>사용자 등록 양식</h1>
+    <header>
+        <h1>메뉴</h1>
+        <nav> 
+            <ul>
+                <li><a href="#profile-info" class="scroll-link">회원가입</a></li>
+                <li><a href="#media" class="scroll-link">프로필 정보</a></li>
+                <li><a href="#contact" class="scroll-link">문의하기</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <form action="/submit-form" method="POST">
+    <hr>
 
-        <!-- 사용자 이름 입력 -->
-        <label for="username">사용자 이름:</label>
-        <input type="text" id="username" name="username" placeholder="사용자 이름 입력" maxlength="20" required>
-        <br><br>
-    
-        <!-- 이메일 입력 -->
-        <label for="email">이메일:</label>
-        <input type="email" id="email" name="email" placeholder="example@example.com" required>
-        <br><br>
+    <main id="profile-info">
+        <section>
+            <h2>회원가입</h2>
+            <form id="profileForm">
 
-        <!-- 이메일 입력 -->
-        <label for="password">비밀번호:</label>
-        <input type="password" id="password" name="password" placeholder="비밀번호 입력" minlength="8" required>
-        <br><br>
+                <label for="username">사용자 이름:</label>
+                <input type="text" id="username" name="username" placeholder="사용자 이름 입력" required>
+                <br><br>
 
-        <!-- 나이 입력 -->
-        <label for="age">나이:</label>
-        <input type="number" id="age" name="age" min="1" max="120" placeholder="나이 입력">
-        <br><br>
+                <label for="email">이메일:</label>
+                <input type="email" id="email" name="email" placeholder="example@example.com" required>
+                <br><br>
 
-        <!-- 성별 선택 -->
-        <label>성별:</label>
-        <input type="radio" id="male" name="gender" value="male" required>
-        <label for="male">남성</label>
-        <input type="radio" id="female" name="gender" value="female" required>
-        <label for="female">여성</label>
-        <br><br>
+                <label for="password">비밀번호:</label>
+                <input type="password" id="password" name="password" placeholder="비밀번호 입력" minlength="8" required>
+                <br><br>
 
-        <!-- 좋아하는 과일 선택  -->
-        <label for="fruits" >좋아하는 과일:</label>
-        <select id="fruits" name="fruits[]" required>
-            <optgroup label="열대 과일">
-                <option value="mango">망고</option>
-                <option value="banana">바나나</option>
-            </optgroup>
-            <optgroup label="기타 과일">
-                <option value="apple">사과</option>
-                <option value="cherry">체리</option>
-            </optgroup>
-        </select>
-        <br><br>
+                <label for="age">나이:</label>
+                <input type="number" id="age" name="age" min="1" max="120" placeholder="나이 입력">
+                <br><br>
 
-        <!-- 자기소개 -->
-        <label for="bio">자기소개:</label>
-        <textarea id="bio" name="bio" rows="4" cols="50" placeholder="자기소개를 입력하세요"></textarea>
-        <br><br>
+                <label>성별:</label>
+                <input type="radio" id="male" name="gender" value="남성" required>
+                <label for="male">남성</label>
+                <input type="radio" id="female" name="gender" value="여성">
+                <label for="female">여성</label>
+                <br><br>
 
-        <!-- 파일 업로드 -->
-        <label for="profilePic">프로필 사진 업로드:</label>
-        <input type="file" id="profilePic" name="profilePic" accept="image/*">
-        <br><br>
+                <label for="bio">자기소개:</label>
+                <textarea id="bio" name="bio" rows="4" cols="50" placeholder="자기소개를 입력하세요"></textarea>
+                <br><br>
 
-        <!-- 작업 진행 상황 -->
-        <label for="uploadProgress">업로드 진행 상황:</label>
-        <progress id="uploadProgress" value="70" max="100"></progress> 70%
-        <br><br>
-        
-        <!-- 양식 제출 -->
-        <button type="submit">제출</button>
-        <button type="reset">초기화</button>
-        <br><br>
-    </form>
+                <label for="hobbies">좋아하는 취미:</label>
+                <select id="hobbies" name="hobbies[]">
+                    <optgroup label="스포츠">
+                        <option value="축구">축구</option>
+                        <option value="농구">농구</option>
+                        <option value="테니스">테니스</option>
+                    </optgroup>
+                    <optgroup label="예술">
+                        <option value="음악">음악</option>
+                        <option value="미술">미술</option>
+                        <option value="사진">사진</option>
+                    </optgroup>
+                    <optgroup label="기타">
+                        <option value="독서">독서</option>
+                        <option value="여행">여행</option>
+                        <option value="요리">요리</option>
+                    </optgroup>
+                </select>
+                <br><br>
+
+                <label for="profilePic">프로필 사진 업로드:</label>
+                <input type="file" id="profilePic" name="profilePic" accept="image/*">
+                <br><br>
+
+                <button type="button">회원가입</button>
+                <button type="reset">초기화</button>
+
+                <label for="progress">업데이트 진행 상황:</label>
+                <progress id="progress" value="0" max="100"></progress>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="media">
+            <h2>프로필 정보</h2>
+            <table>
+                <caption>프로필 정보 요약</caption>
+                <colgroup>
+                    <col style="width: 20%;">
+                    <col style="width: 80%;">
+                </colgroup>
+                <thread>
+                    <tr>
+                        <th>항목</th>
+                        <th>내용</th>
+                    </tr>
+                </thread>
+                <tbody>
+                    <tr>
+                        <th>프로필</th> <td></td>
+                    </tr>
+                     <tr>
+                        <th>이름</th> <td></td>
+                    </tr>
+                     <tr>
+                        <th>이메일</th> <td></td>
+                    </tr>
+                    <tr>
+                        <th>나이</th> <td></td>
+                    </tr>
+                    <tr>
+                        <th>성별</th> <td></td>
+                    </tr>
+                    <tr>
+                        <th>자기소개</th> <td></td>
+                    </tr>
+                    <tr>
+                        <th>취미</th> <td></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2">프로필 정보가 성공적으로 업데이트되었습니다.</td>
+                    </tr>
+                
+                </thread>
+            </table>
+        </section>
+
+        <hr>
+    </main>
+
+    <footer id="contact">
+        <h2>문의하기</h2>
+        <address>
+            <p>문의: <a href="mailto:example@example.com">example@example.com</a></p>
+            <p>전화: 010-1234-5678</p>
+            <p>주소: 서울특별시 중구 예제로 123</p>
+        </address>
+        <h3>오시는 길</h3>
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3164.983504055135!2d127.02850031586653!3d37.49790677980783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca15f8d15b8df%3A0x6c15b2e0e4c0a5d3!2z7J2067O47Jq164uI66Gc66eI7IucIOq1rOq1rOygnOqwgCDsmqnsnpHtirjtj4ggMzQ!5e0!3m2!1sko!2skr!4v1615391857987!5m2!1sko!2skr" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+        <p><strong>Copyright &copy; 2024</strong> 프로필 관리 페이지</p>
+    </footer>
+
+    <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('profileForm');
+    const progress = document.getElementById('progress');
+
+    // 테이블 셀(td)들을 미리 변수에 저장
+    const profilePicCell = document.querySelector('#media tbody tr:nth-child(1) td');
+    const nameCell = document.querySelector('#media tbody tr:nth-child(2) td');
+    const emailCell = document.querySelector('#media tbody tr:nth-child(3) td');
+    const ageCell = document.querySelector('#media tbody tr:nth-child(4) td');
+    const genderCell = document.querySelector('#media tbody tr:nth-child(5) td');
+    const bioCell = document.querySelector('#media tbody tr:nth-child(6) td');
+    const hobbiesCell = document.querySelector('#media tbody tr:nth-child(7) td');
+
+    // 회원가입 버튼 클릭 시 실행할 함수
+    form.querySelector('button[type="button"]').addEventListener('click', () => {
+      // 진행 상태 0%부터 시작해서 100%까지 (간단한 모사)
+      progress.value = 0;
+
+      // 입력값 가져오기
+      const username = form.username.value.trim();
+      const email = form.email.value.trim();
+      const age = form.age.value.trim();
+      const gender = form.gender.value;
+      const bio = form.bio.value.trim();
+      const hobbiesSelect = form.querySelector('#hobbies');
+      const selectedHobbies = Array.from(hobbiesSelect.selectedOptions).map(opt => opt.value);
+      const profilePicInput = form.profilePic;
+
+      // 필수 항목 간단 체크
+      if (!username || !email || !gender || form.password.value.length < 8) {
+        alert('필수 항목을 올바르게 입력해 주세요.');
+        return;
+      }
+
+      // 프로필 사진 처리: 미리보기용으로 FileReader를 사용해 이미지 태그 생성
+      if (profilePicInput.files && profilePicInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          profilePicCell.innerHTML = `<img src="${e.target.result}" alt="프로필 사진" style="max-width:100px; max-height:100px; border-radius:50%;">`;
+        }
+        reader.readAsDataURL(profilePicInput.files[0]);
+      } else {
+        profilePicCell.innerHTML = '사진 없음';
+      }
+
+      // 각 셀에 값 채우기
+      nameCell.textContent = username;
+      emailCell.textContent = email;
+      ageCell.textContent = age || '입력 안함';
+      genderCell.textContent = gender;
+      bioCell.textContent = bio || '입력 안함';
+      hobbiesCell.textContent = selectedHobbies.length > 0 ? selectedHobbies.join(', ') : '선택 안함';
+
+      // 진행 상황을 애니메이션처럼 100%까지 올리기 (간단 예제)
+      let val = 0;
+      const interval = setInterval(() => {
+        val += 10;
+        progress.value = val;
+        if (val >= 100) clearInterval(interval);
+      }, 50);
+    });
+  });
+</script>
 
 
 </body>
